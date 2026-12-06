@@ -9,8 +9,8 @@ test.describe('upload', () => {
         await expect(page.locator('#workspace')).toBeHidden();
         await expect(page.locator('#reportBar')).toBeHidden();
         await expect(page.locator('#uploadHint')).toContainText('4.5 MB');
-        await expect(page.locator('link[href^="styles.css"]')).toHaveAttribute('href', 'styles.css?v=4');
-        await expect(page.locator('script[src^="ui.js"]')).toHaveAttribute('src', 'ui.js?v=4');
+        await expect(page.locator('link[href^="styles.css"]')).toHaveAttribute('href', 'styles.css?v=5');
+        await expect(page.locator('script[src^="ui.js"]')).toHaveAttribute('src', 'ui.js?v=5');
     });
 
     test('uploads a report and shows summaries, tabs, and products', async ({ page }) => {

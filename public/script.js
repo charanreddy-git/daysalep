@@ -1,3 +1,35 @@
+const installButton = document.getElementById('installButton');
+let installPrompt = null;
+
+window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    installPrompt = event;
+    installButton.hidden = false;
+});
+
+function clearInstallPrompt() {
+    installPrompt = null;
+    installButton.hidden = true;
+}
+
+installButton.addEventListener('click', () => {
+    if (!installPrompt) {
+        return;
+    }
+
+    const prompt = installPrompt;
+    clearInstallPrompt();
+    prompt.prompt().catch(error => console.warn('Could not open the DaySale install prompt.', error));
+});
+
+window.addEventListener('appinstalled', clearInstallPrompt);
+
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(error => {
+        console.warn('Could not register the DaySale service worker.', error);
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const fileInput = document.getElementById('fileInput');
     const uploadArea = document.getElementById('uploadArea');

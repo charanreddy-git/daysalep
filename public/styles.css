@@ -262,6 +262,11 @@ button {
     cursor: not-allowed;
 }
 
+.secondary-button.install-button {
+    width: auto;
+    margin-top: 12px;
+}
+
 /* Summary cards / report tabs */
 .summary-tabs {
     display: grid;

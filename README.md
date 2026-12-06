@@ -27,6 +27,15 @@ extra settings are needed.
 - Vercel rejects request bodies over **4.5 MB** before they reach the app, so the UI and Flask both cap uploads at 4.5 MB.
 - Set optional environment variables in **Project Settings → Environment Variables**.
 
+## Install on Android
+
+Open the deployed HTTPS site in Chrome on your phone. Tap **Install DaySale**
+when it appears, or go to **⋮ → Add to Home screen → Install**. DaySale then
+appears in your app launcher and opens in its own window.
+
+An internet connection is required to upload and process reports. If you open
+the installed app offline, it will show a connection message with a retry link.
+
 ## API
 
 - `POST /api/parse` — send a file as multipart field `file`, get `{ "success": true, "result": { ... } }` back
@@ -58,7 +67,7 @@ daysale/
 │   ├── stock.py     # Opening Balance numbers
 │   ├── cheers.py    # CHEERS numbers
 │   └── config.py    # product codes and depot info
-├── public/          # index.html, styles.css, ui.js, api.js, script.js, favicon.svg
+├── public/          # UI, PWA manifest, app icons, and service worker
 └── tests/           # Playwright regression tests and fixtures
 ```
 
@@ -92,4 +101,5 @@ the fixtures in `tests/fixtures/`. To watch the tests run, use
 - PDFs need selectable text. OCR could be added inside `lib/pdf_parser.py` later without touching the UI.
 - Uploads are capped at 4.5 MB in both the UI and Flask to match Vercel's request-body limit.
 - Static asset links in `public/index.html` carry a `?v=` query. Bump it after changing any file in `public/` so browsers and the CDN pick up the new version.
+- When updating `public/offline.html`, also bump `OFFLINE_CACHE` in `public/sw.js` so installed apps refresh their offline page.
 - The rate limit is counted in memory, so it applies per process; on Vercel, each function instance keeps its own counter.
