@@ -1,4 +1,4 @@
-"""Shared stock (opening balance) analysis (port of lib/stock.js)."""
+"""Shared stock (opening balance) analysis."""
 
 from typing import Dict, List, Optional
 

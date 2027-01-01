@@ -1,4 +1,4 @@
-"""Parser errors with an HTTP status code, matching the old Node API."""
+"""Parser errors with an HTTP status code."""
 
 
 class ParserError(Exception):

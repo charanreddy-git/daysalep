@@ -1,4 +1,4 @@
-"""In-memory per-client rate limiting (port of lib/ratelimit.js)."""
+"""In-memory per-client rate limiting."""
 
 import os
 import threading
@@ -19,7 +19,6 @@ def is_rate_limited(key: str) -> bool:
 
     with _lock:
         entry = _hits.get(key)
-        # Same expiry math as the old Node limiter.
         if entry is None or now - entry["reset"] > RATE_LIMIT_WINDOW_MS:
             entry = {"count": 0, "reset": now + RATE_LIMIT_WINDOW_MS}
             _hits[key] = entry

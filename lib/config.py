@@ -1,4 +1,4 @@
-"""Product codes and depot info (port of lib/config.js)."""
+"""Product codes and depot info."""
 
 import os
 

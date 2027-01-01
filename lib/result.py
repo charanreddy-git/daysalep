@@ -1,4 +1,4 @@
-"""Normalized response building (port of lib/result.js)."""
+"""Normalized response building."""
 
 from typing import Dict, List, Optional
 

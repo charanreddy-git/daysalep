@@ -1,4 +1,4 @@
-"""JSON request logging (port of lib/logger.js)."""
+"""JSON request logging."""
 
 import json
 import sys
@@ -20,7 +20,7 @@ def create_logger(**context: object) -> SimpleNamespace:
 
 
 def init_request_logging(app) -> None:
-    """Attach a per-request logger to ``g`` (port of the Node requestLogger)."""
+    """Attach a per-request logger to ``g``."""
 
     @app.before_request
     def _attach_request_logger() -> None:

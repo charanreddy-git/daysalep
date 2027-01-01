@@ -1,4 +1,4 @@
-"""Shared CHEERS analysis (port of lib/cheers.js)."""
+"""Shared CHEERS analysis."""
 
 from typing import Dict, List, Optional
 

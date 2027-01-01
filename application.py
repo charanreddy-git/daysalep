@@ -104,7 +104,7 @@ def parse_route():
         log.error("Parse failed", error=str(error))
         message = str(error) or "Unable to parse the uploaded file."
         return jsonify(success=False, error=message), error.status
-    except Exception as error:  # mirrors the old Node fallback status
+    except Exception as error:
         log.error("Parse failed", error=str(error))
         message = str(error) or "Unable to parse the uploaded file."
         return jsonify(success=False, error=message), 400

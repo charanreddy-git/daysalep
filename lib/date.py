@@ -1,4 +1,4 @@
-"""Date helpers (port of lib/date.js)."""
+"""Date helpers."""
 
 from datetime import datetime, timedelta
 from typing import Optional
