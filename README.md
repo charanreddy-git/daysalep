@@ -68,7 +68,7 @@ daysale/
 │   ├── cheers.py    # CHEERS numbers
 │   └── config.py    # product codes and depot info
 ├── public/          # UI, PWA manifest, app icons, and service worker
-└── tests/           # Playwright regression tests and fixtures
+└── tests/           # pytest-playwright regression tests and fixtures
 ```
 
 ## Tests
@@ -77,14 +77,15 @@ The browser regression suite covers upload, report tabs, copy, product search,
 the product table, errors, and mobile layout.
 
 ```bash
-npm install
-npx playwright install chromium
-npm test
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+playwright install chromium
+pytest
 ```
 
-The tests start the Flask app on port `4323` with a higher rate limit and use
+The tests start the Flask app on a free port with a higher rate limit and use
 the fixtures in `tests/fixtures/`. To watch the tests run, use
-`npm run test:headed`.
+`pytest --headed`.
 
 ## Making changes
 
